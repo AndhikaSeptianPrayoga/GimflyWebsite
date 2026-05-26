@@ -1,10 +1,107 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CLIENT_LOGOS, PORTFOLIO_ITEMS } from '../data'
+import { CLIENT_LOGOS, NEWS_ITEMS, PORTFOLIO_ITEMS } from '../data'
 import { PortfolioGrid } from '../components/PortfolioGrid'
+
+type TeamMember = {
+  name: string
+  role: string
+  description: string
+  image?: string
+  initials?: string
+}
+
+type TeamDivision = {
+  title: string
+  shortTitle: string
+  subtitle: string
+  members: TeamMember[]
+}
+
+const TEAM_DIVISIONS: TeamDivision[] = [
+  {
+    title: 'Management Division',
+    shortTitle: 'Management',
+    subtitle: 'Leadership, production, and operations.',
+    members: [
+      {
+        name: 'Hansdynand Poudyra Agatha',
+        role: 'Founder & Game Producer',
+        description:
+          "Oversees production direction, keeps the team aligned, and drives projects from concept to release.",
+        image: '/images/team/Hans.png',
+      },
+      {
+        name: 'Amanda Jayanti Mulyana',
+        role: 'Chief of Administration',
+        description: 'Manages administration and internal coordination to keep the studio running smoothly.',
+        image: '/images/team/Amanda.png',
+      },
+    ],
+  },
+  {
+    title: 'Game Director Division',
+    shortTitle: 'Director',
+    subtitle: 'Design direction, engineering, and narrative.',
+    members: [
+      {
+        name: 'Andhika Septian Prayoga',
+        role: 'Game Engineer',
+        description: 'Builds core gameplay systems and ensures technical stability across prototypes and production.',
+        image: '/images/team/Andhika.png',
+      },
+      {
+        name: 'Raditya Ananta Wisuda Putra',
+        role: 'Game Engineer ',
+        description:
+          'Shapes gameplay feel and pacing, while supporting engineering implementation for key features.',
+        image: '/images/team/Radit.png',
+      },
+      {
+        name: 'Zahrah Nisrina Mumtaz',
+        role: 'Writer',
+        description: "Develops narrative beats and supporting writing for the studio's projects and materials.",
+        image: '/images/team/Zahra.png',
+      },
+    ],
+  },
+  {
+    title: 'Mobile Division',
+    shortTitle: 'Mobile',
+    subtitle: 'Mobile build, performance, and delivery.',
+    members: [
+      {
+        name: 'Farhan Hanif',
+        role: 'Mobile Division',
+        description: 'Builds and optimizes mobile experiences, bridging gameplay and device performance.',
+        image: '/images/team/Hanif.png',
+      },
+    ],
+  },
+  {
+    title: 'Art Division',
+    shortTitle: 'Art',
+    subtitle: 'Illustration and 3D environment production.',
+    members: [
+      {
+        name: 'Marciana Aurora Paskaline',
+        role: 'Illustrator',
+        description: "Creates illustration assets to strengthen the studio's visual identity and storytelling.",
+        image: '/images/team/Aurora.png',
+      },
+      {
+        name: 'Raden Kencana Tunggal Perkasa',
+        role: '3D Environment',
+        description: 'Builds 3D environments and scene dressing to support game worlds and prototype showcases.',
+        image: '/images/team/Kensa.png',
+      },
+    ],
+  },
+]
 
 export function Home() {
   const [clientOffset, setClientOffset] = useState(0)
+  const [activeTeamDivision, setActiveTeamDivision] = useState(0)
 
   useEffect(() => {
     if (CLIENT_LOGOS.length <= 3) {
@@ -14,6 +111,16 @@ export function Home() {
     const id = window.setInterval(() => {
       setClientOffset((previous) => (previous + 1) % CLIENT_LOGOS.length)
     }, 3500)
+
+    return () => {
+      window.clearInterval(id)
+    }
+  }, [])
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setActiveTeamDivision((previous) => (previous + 1) % TEAM_DIVISIONS.length)
+    }, 5500)
 
     return () => {
       window.clearInterval(id)
@@ -160,6 +267,36 @@ export function Home() {
         </div>
       </section>
 
+      <section className="section section-alt" id="latest-news">
+        <div className="container">
+          <div className="latest-news-header">
+            <div>
+              <p className="section-kicker">Latest news</p>
+              <h2>Studio updates</h2>
+            </div>
+            <Link to="/news" className="latest-news-link">
+              All news <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+
+          <div className="latest-news-grid">
+            {NEWS_ITEMS.slice(0, 2).map((item) => (
+              <Link key={item.id} to={`/news/${item.id}`} className="news-card">
+                <span className="latest-news-label">{item.label}</span>
+                <span className="latest-news-media">
+                  <img src={item.image} alt={item.title} loading="lazy" />
+                </span>
+                <span className="latest-news-title">{item.title}</span>
+                <span className="latest-news-summary">{item.excerpt}</span>
+                <span className="news-card-cta">
+                  Read more <span aria-hidden="true">→</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="section section-alt" id="clients">
         <div className="container">
           <p className="section-kicker">Our clients</p>
@@ -214,119 +351,61 @@ export function Home() {
             course background. We combine creative vision, technical skills,
             and a love for history to craft distinctive gameplay experiences.
           </p>
-          <div className="team-grid">
-            <article className="team-card">
-              <div className="team-avatar">
-                <img
-                  src="/images/team/Hans.png"
-                  alt="Hansdynand Poudyra Agatha"
-                />
+          <div className="team-slider">
+            <div className="team-slider-header">
+              <div className="team-slider-controls" aria-label="Team divisions">
+                {TEAM_DIVISIONS.map((division, index) => (
+                  <button
+                    key={division.title}
+                    type="button"
+                    className={index === activeTeamDivision ? 'team-slider-dot is-active' : 'team-slider-dot'}
+                    onClick={() => setActiveTeamDivision(index)}
+                    aria-label={`Show ${division.title}`}
+                  >
+                    {division.shortTitle}
+                  </button>
+                ))}
               </div>
-              <h3>Hansdynand Poudyra Agatha</h3>
-              <p className="team-role">Founder &amp; Game Producer</p>
-              <p>
-                Leads the studio&apos;s direction and ensures each project
-                stays aligned with GIMFLY STUDIO&apos;s vision, from early
-                concept to release.
-              </p>
-            </article>
-            <article className="team-card">
-              <div className="team-avatar">
-                <img
-                  src="/images/team/Andhika.png"
-                  alt="Andhika Septian Prayoga"
-                />
-              </div>
-              <h3>Andhika Septian Prayoga</h3>
-              <p className="team-role">CEO &amp; Game Engineer</p>
-              <p>
-                Responsible for the technical foundation of our games and key
-                strategic decisions, from architecture to build quality.
-              </p>
-            </article>
-            <article className="team-card">
-              <div className="team-avatar">
-                <img
-                  src="/images/team/Radit.png"
-                  alt="Raditya Ananta Wisuda Putra"
-                />
-              </div>
-              <h3>Raditya Ananta Wisuda Putra</h3>
-              <p className="team-role">CO-CEO &amp; Game Director</p>
-              <p>
-                Guides the creative direction of each game, from narrative
-                tone and gameplay pacing to the overall player experience.
-              </p>
-            </article>
-            <article className="team-card">
-              <div className="team-avatar">
-                <img
-                  src="/images/team/Amanda.png"
-                  alt="Amanda Jayanti Mulyana"
-                />
-              </div>
-              <h3>Amanda Jayanti Mulyana</h3>
-              <p className="team-role">Creative Director</p>
-              <p>
-                Shapes the visual identity and worlds we build so every
-                detail feels consistent, expressive, and immersive.
-              </p>
-            </article>
-            <article className="team-card">
-              <div className="team-avatar">
-                <img
-                  src="/images/team/Hanif.png"
-                  alt="Farhan Hanif"
-                />
-              </div>
-              <h3>Farhan Hanif</h3>
-              <p className="team-role">Mobile Division</p>
-              <p>
-                Builds and optimizes mobile experiences, bridging gameplay and
-                device performance.
-              </p>
-            </article>
-          </div>
-          <div style={{ marginTop: '2rem' }}>
-            <p className="section-kicker">Volunteer</p>
-            <h3>Community Contributors</h3>
-            <div className="team-grid" style={{ marginTop: '0.75rem' }}>
-              <article className="team-card">
-                <div className="team-avatar">
-                  <img
-                    src="/images/team/Zahra.png"
-                    alt="Zahrah Nisrina Mumtaz"
+              <div className="team-slider-progress" aria-hidden="true">
+                {TEAM_DIVISIONS.map((division, index) => (
+                  <span
+                    key={division.title}
+                    className={index === activeTeamDivision ? 'team-slider-bar is-active' : 'team-slider-bar'}
                   />
-                </div>
-                <h3>Zahrah Nisrina Mumtaz</h3>
-                <p className="team-role">Writer</p>
-                <p>
-                  Supports narrative and copy contributions for studio
-                  materials and project documentation.
-                </p>
-              </article>
-              <article className="team-card">
-                <div className="team-avatar">
-                  <span>MA</span>
-                </div>
-                <h3>Marciana Aurora Paskaline</h3>
-                <p className="team-role">Illustrator</p>
-                <p>
-                  Contributes illustrative assets that strengthen our visual
-                  identity and storytelling.
-                </p>
-              </article>
-              <article className="team-card">
-                <div className="team-avatar">
-                  <span>RP</span>
-                </div>
-                <h3>Raden Kencana Tunggal Perkasa</h3>
-                <p className="team-role">3D Environment</p>
-                <p>
-                  Assists with environment concepts and 3D scene development
-                  for prototypes and showcases.
-                </p>
-              </article>
+                ))}
+              </div>
+            </div>
+
+            <div className="team-slider-window">
+              <div
+                className="team-slider-track"
+                style={{ transform: `translateX(-${activeTeamDivision * 100}%)` }}
+              >
+                {TEAM_DIVISIONS.map((division) => (
+                  <div className="team-slide" key={division.title}>
+                    <div className="team-slide-header">
+                      <p className="team-slide-kicker">{division.shortTitle}</p>
+                      <p className="team-slide-note">{division.subtitle}</p>
+                    </div>
+                    <div className="team-grid team-grid-slider">
+                      {division.members.map((member) => (
+                        <article className="team-card team-card-fixed" key={`${division.title}-${member.name}`}>
+                          <div className="team-avatar team-avatar-portrait">
+                            {member.image ? (
+                              <img src={member.image} alt={member.name} />
+                            ) : (
+                              <span>{member.initials}</span>
+                            )}
+                          </div>
+                          <h3>{member.name}</h3>
+                          <p className="team-role">{member.role}</p>
+                          <p className="team-bio">{member.description}</p>
+                        </article>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>
@@ -346,14 +425,16 @@ export function Home() {
           <div className="contact-details">
             <div className="contact-block">
               <h3>Email</h3>
-              <p>gimflyofficial@gmail.com</p>
+              <p>gimflystudio@gmail.com</p>
             </div>
             <div className="contact-block">
               <h3>Address</h3>
               <p>
                 GIMFLY STUDIO
                 <br />
-                Jakarta Pusat
+                Jakarta Selatan 
+                <br />
+                bandung
                 <br />
                 Indonesia
               </p>

@@ -20,6 +20,18 @@ export type PortfolioItem = {
   video: string
 }
 
+export type NewsItem = {
+  id: string
+  title: string
+  label: string
+  date: string
+  image: string
+  gallery?: string[]
+  excerpt: string
+  content: string[]
+  highlights: string[]
+}
+
 export const PORTFOLIO_ITEMS: PortfolioItem[] = [
   {
     id: 'the-tainted-shadow',
@@ -120,4 +132,52 @@ export const PORTFOLIO_ITEMS: PortfolioItem[] = [
     video: 'https://www.youtube.com/embed/rxtyqDrWwLg',
   },
   
+]
+
+export const NEWS_ITEMS: NewsItem[] = [
+  {
+    id: 'mou-upi-gimfly-legalization',
+    title: 'Legalization: MOU proposal with Universitas Pendidikan Indonesia (UPI) & GIMFLY',
+    label: 'Collaboration',
+    date: '2026-01-01',
+    image: '/images/news/1.jpeg',
+    gallery: [
+      '/images/news/1.jpeg',
+      '/images/portfolio/The Thainted Shadow/1.png',
+      '/images/portfolio/The Thainted Shadow/2.png',
+      '/images/portfolio/The Thainted Shadow/3.png',
+    ],
+    excerpt:
+      'We are preparing the legalization process for an MOU proposal as a foundation for collaboration between UPI and GIMFLY.',
+    content: [
+      'We are preparing the legalization process for an MOU proposal as a foundation for collaboration between Universitas Pendidikan Indonesia (UPI) and GIMFLY STUDIO.',
+      'This initiative is part of building a more credible learning and certification pathway for GIMFLY Academy participants.',
+      'Further details, timelines, and implementation steps will be announced as the process progresses.',
+    ],
+    highlights: [
+      'Collaboration scope: learning program support and validation.',
+      'Goal: strengthen credibility for academy outcomes and certification.',
+    ],
+  },
+  {
+    id: 'gimfly-webinar-horror-survival',
+    title: 'GIMFLY webinar: Horror Survival production mindset',
+    label: 'Event',
+    date: '2026-01-01',
+    image: '/images/news/1.jpeg',
+    gallery: [
+      '/images/news/1.jpeg',
+      '/images/portfolio/MobileGames/1 (2).png',
+      '/images/portfolio/MobileGames/2 (2).png',
+      '/images/portfolio/MobileGames/3 (2).png',
+    ],
+    excerpt:
+      'A webinar session to share practical insights on building horror survival games and a preview of our academy workflow.',
+    content: [
+      'GIMFLY is hosting a webinar session to share insights about building horror survival games and to introduce how GIMFLY Academy works in a live course format.',
+      'Expect a short breakdown of fundamentals, production decisions, and a Q&A session.',
+      'Registration details and schedule will be shared soon.',
+    ],
+    highlights: ['Topic: horror survival fundamentals and production mindset.', 'Includes Q&A and a brief academy overview.'],
+  },
 ]

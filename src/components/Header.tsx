@@ -31,12 +31,14 @@ export function Header() {
           />
           <div className="brand-text">
             <span className="brand-name">GIMFLY STUDIO</span>
-            <span className="brand-tagline">Premium game developer studio</span>
+            <span className="brand-tagline">Indie game developer studio</span>
           </div>
         </div>
         <nav className="nav">
           <Link to={getLink('#who-we-are')}>Studio</Link>
           <Link to={getLink('#game')}>Game</Link>
+          <Link to="/academy">Academy</Link>
+          <Link to="/news">News</Link>
           <Link to="/portfolio">Portfolio</Link>
           <Link to={getLink('#team')}>Team</Link>
           <Link to={getLink('#contact')}>Contact</Link>

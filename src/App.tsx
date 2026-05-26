@@ -5,6 +5,9 @@ import { Footer } from './components/Footer'
 import { Home } from './pages/Home'
 import { Portfolio } from './pages/Portfolio'
 import { PortfolioDetail } from './pages/PortfolioDetail'
+import { Academy } from './pages/Academy'
+import { News } from './pages/News'
+import { NewsDetail } from './pages/NewsDetail'
 
 function App() {
   return (
@@ -13,6 +16,9 @@ function App() {
         <Header />
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/academy" element={<Academy />} />
+          <Route path="/news" element={<News />} />
+          <Route path="/news/:id" element={<NewsDetail />} />
           <Route path="/portfolio" element={<Portfolio />} />
           <Route path="/portfolio/:id" element={<PortfolioDetail />} />
         </Routes>
